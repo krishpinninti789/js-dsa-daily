@@ -698,17 +698,63 @@
 // }
 
 
+// class Solution {
+//     median(nums1, nums2) {
+//         if (nums1.length > nums2.length) {
+//             return this.median(nums2, nums1)
+//         }
+//         let n1 = nums1.length
+//         let n2 = nums2.length
+//         let n = n1 + n2
+//         let low = 0
+//         let left = Math.floor(((n1 + n2) + 1) / 2)
+//         let high = n1
+//         while (low <= high) {
+//             let mid1 = Math.floor((low + high) / 2)
+//             let mid2 = left - mid1
+//             let l1 = -Infinity
+//             let l2 = -Infinity
+//             let r1 = Infinity
+//             let r2 = Infinity
+//             if (mid1 < n1) r1 = nums1[mid1]
+//             if (mid2 < n2) r2 = nums2[mid2]
+//             if (mid1 - 1 >= 0) l1 = nums1[mid1 - 1]
+//             if (mid2 - 1 >= 0) l2 = nums2[mid2 - 1]
+//             if (l1 <= r2 && l2 <= r1) {
+//                 if (n % 2 === 1) {
+//                     return Math.max(l1, l2)
+//                 }
+//                 else {
+//                     return (Math.max(l1, l2) + Math.min(r1, r2)) / 2.0
+//                 }
+//             }
+//             else if (l1 > r2) {
+//                 high = mid1 - 1
+//             }
+//             else {
+//                 low = mid1 + 1
+//             }
+//         }
+//         return 0
+//     }
+// }
+
+// const sol = new Solution()
+// console.log(sol.median([2, 4, 6], [1, 3, 5]))
+
+
 class Solution {
-    median(nums1, nums2) {
+    kthElement(nums1, nums2, k) {
+        // Always binary search on the smaller array
         if (nums1.length > nums2.length) {
-            return this.median(nums2, nums1)
+            return this.kthElement(nums2, nums1, k);
         }
         let n1 = nums1.length
         let n2 = nums2.length
         let n = n1 + n2
-        let low = 0
-        let left = Math.floor(((n1 + n2) + 1) / 2)
-        let high = n1
+        let low = Math.max(0, k - n2)
+        let left = k
+        let high = Math.min(k, n1)
         while (low <= high) {
             let mid1 = Math.floor((low + high) / 2)
             let mid2 = left - mid1
@@ -721,12 +767,7 @@ class Solution {
             if (mid1 - 1 >= 0) l1 = nums1[mid1 - 1]
             if (mid2 - 1 >= 0) l2 = nums2[mid2 - 1]
             if (l1 <= r2 && l2 <= r1) {
-                if (n % 2 === 1) {
-                    return Math.max(l1, l2)
-                }
-                else {
-                    return (Math.max(l1, l2) + Math.min(r1, r2)) / 2.0
-                }
+                return Math.max(l1, l2)
             }
             else if (l1 > r2) {
                 high = mid1 - 1
@@ -736,11 +777,14 @@ class Solution {
             }
         }
         return 0
+
     }
 }
 
 const sol = new Solution()
-console.log(sol.median([2, 4, 6], [1, 3, 5]))
+console.log(sol.kthElement([2, 3, 6, 7, 9], [1, 4, 8, 10], 5))
+
+
 
 
 
