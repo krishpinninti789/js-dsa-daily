@@ -32,24 +32,49 @@
 // console.log(sol.rowWithMax1s([[1, 1, 1], [1, 1, 1, 0, 0, 1], [0, 0, 0]]))
 
 
+// class Solution {
+//     searchMatrix(mat, target) {
+//         let low = 0
+//         let n = mat.length
+//         let m = mat[0].length
+//         let high = (m * n) - 1
+//         while (low <= high) {
+//             let mid = Math.floor((low + high) / 2)
+//             let row = Math.floor(mid / m)
+//             let col = mid % m
+//             if (mat[row][col] === target) {
+//                 return true
+//             }
+//             else if (mat[row][col] < target) {
+//                 low = mid + 1
+//             }
+//             else {
+//                 high = mid - 1
+//             }
+//         }
+//         return false
+//     }
+// }
+
+// const sol = new Solution()
+// console.log(sol.searchMatrix([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], 8))
+
+
 class Solution {
-    searchMatrix(mat, target) {
-        let low = 0
-        let n = mat.length
-        let m = mat[0].length
-        let high = (m * n) - 1
-        while (low <= high) {
-            let mid = Math.floor((low + high) / 2)
-            let row = Math.floor(mid / m)
-            let col = mid % m
-            if (mat[row][col] === target) {
+    searchMatrix(matrix, target) {
+        let row = 0
+        let n = matrix.length
+        let m = matrix[0].length
+        let col = m - 1
+        while (row < n && col >= 0) {
+            if (matrix[row][col] === target) {
                 return true
             }
-            else if (mat[row][col] < target) {
-                low = mid + 1
+            else if (matrix[row][col] > target) {
+                col--
             }
             else {
-                high = mid - 1
+                row++
             }
         }
         return false
@@ -57,4 +82,4 @@ class Solution {
 }
 
 const sol = new Solution()
-console.log(sol.searchMatrix([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], 8))
+console.log(sol.searchMatrix([[1, 4, 7, 11, 15], [2, 5, 8, 12, 19], [3, 6, 9, 16, 22], [10, 13, 14, 17, 24], [18, 21, 23, 26, 30]], 13))
