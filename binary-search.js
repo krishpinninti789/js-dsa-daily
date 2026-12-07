@@ -814,111 +814,149 @@
 // }
 
 
-class MaxHeap {
-    constructor() {
-        this.heap = []
-    }
-    push(value) {
-        this.heap.push(value)
-        let i = this.heap.length - 1
-        while (i > 0) {
-            let parent = Math.floor((i - 1) / 2);
-            if (this.heap[parent].sectionLength >= this.heap[i].sectionLength) {
-                break;
-            }
-            [this.heap[parent], this.heap[i]] =
-                [this.heap[i], this.heap[parent]];
+// class MaxHeap {
+//     constructor() {
+//         this.heap = []
+//     }
+//     push(value) {
+//         this.heap.push(value)
+//         let i = this.heap.length - 1
+//         while (i > 0) {
+//             let parent = Math.floor((i - 1) / 2);
+//             if (this.heap[parent].sectionLength >= this.heap[i].sectionLength) {
+//                 break;
+//             }
+//             [this.heap[parent], this.heap[i]] =
+//                 [this.heap[i], this.heap[parent]];
 
-            i = parent;
-        }
+//             i = parent;
+//         }
 
-    }
-    pop() {
-        if (this.heap.length === 0) return null;
+//     }
+//     pop() {
+//         if (this.heap.length === 0) return null;
 
-        let max = this.heap[0];
-        let last = this.heap.pop();
+//         let max = this.heap[0];
+//         let last = this.heap.pop();
 
-        if (this.heap.length > 0) {
-            this.heap[0] = last;
-            this.heapify(0);
-        }
+//         if (this.heap.length > 0) {
+//             this.heap[0] = last;
+//             this.heapify(0);
+//         }
 
-        return max;
-    }
+//         return max;
+//     }
 
-    heapify(i) {
-        let n = this.heap.length;
+//     heapify(i) {
+//         let n = this.heap.length;
 
-        while (true) {
-            let largest = i;
-            let left = 2 * i + 1;
-            let right = 2 * i + 2;
+//         while (true) {
+//             let largest = i;
+//             let left = 2 * i + 1;
+//             let right = 2 * i + 2;
 
-            if (
-                left < n &&
-                this.heap[left].sectionLength >
-                this.heap[largest].sectionLength
-            ) {
-                largest = left;
-            }
+//             if (
+//                 left < n &&
+//                 this.heap[left].sectionLength >
+//                 this.heap[largest].sectionLength
+//             ) {
+//                 largest = left;
+//             }
 
-            if (
-                right < n &&
-                this.heap[right].sectionLength >
-                this.heap[largest].sectionLength
-            ) {
-                largest = right;
-            }
+//             if (
+//                 right < n &&
+//                 this.heap[right].sectionLength >
+//                 this.heap[largest].sectionLength
+//             ) {
+//                 largest = right;
+//             }
 
-            if (largest === i) break;
+//             if (largest === i) break;
 
-            [this.heap[i], this.heap[largest]] =
-                [this.heap[largest], this.heap[i]];
+//             [this.heap[i], this.heap[largest]] =
+//                 [this.heap[largest], this.heap[i]];
 
-            i = largest;
-        }
-    }
-}
+//             i = largest;
+//         }
+//     }
+// }
+
+// // class Solution {
+// //     minimiseMaxDistance(arr, k) {
+// //         let n = arr.length;
+// //         let pq = new MaxHeap();
+
+// //         // Initially insert all original segments
+// //         for (let i = 0; i < n - 1; i++) {
+// //             let diff = arr[i + 1] - arr[i];
+
+// //             pq.push({
+// //                 sectionLength: diff,
+// //                 index: i,
+// //                 stations: 0 // do not maintain separate howMany stations array
+// //             });
+// //         }
+
+// //         // Place k additional gas stations
+// //         for (let gas = 1; gas <= k; gas++) {
+
+// //             // Get segment with maximum section length
+// //             let top = pq.pop();
+
+// //             // Place one station in this segment
+// //             top.stations++;
+
+// //             // Calculate its new maximum section length
+// //             let originalDistance =
+// //                 arr[top.index + 1] - arr[top.index];
+
+// //             top.sectionLength =
+// //                 originalDistance / (top.stations + 1);
+
+// //             // Insert updated segment back into heap
+// //             pq.push(top);
+// //         }
+
+// //         // Maximum section length after all placements
+// //         return pq.peek().sectionLength;
+// //     }
+// // }
+
+// // const sol = new Solution()
+// // console.log(sol.minimiseMaxDistance([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 10))
+
 
 // class Solution {
+//     noGasStations(dist, arr) {
+//         let cnt = 0
+//         for (let i = 1; i < arr.length; i++) {
+//             let noBtw = (arr[i] - arr[i - 1]) / dist
+//             if (noBtw === noBtw * dist) {
+//                 noBtw--
+//             }
+//             cnt += Math.floor(noBtw)
+//         }
+//         return cnt
+//     }
 //     minimiseMaxDistance(arr, k) {
-//         let n = arr.length;
-//         let pq = new MaxHeap();
-
-//         // Initially insert all original segments
+//         let low = 0
+//         let high = 0
+//         let n = arr.length
 //         for (let i = 0; i < n - 1; i++) {
-//             let diff = arr[i + 1] - arr[i];
-
-//             pq.push({
-//                 sectionLength: diff,
-//                 index: i,
-//                 stations: 0 // do not maintain separate howMany stations array
-//             });
+//             high = Math.max(high, arr[i + 1] - arr[i])
 //         }
-
-//         // Place k additional gas stations
-//         for (let gas = 1; gas <= k; gas++) {
-
-//             // Get segment with maximum section length
-//             let top = pq.pop();
-
-//             // Place one station in this segment
-//             top.stations++;
-
-//             // Calculate its new maximum section length
-//             let originalDistance =
-//                 arr[top.index + 1] - arr[top.index];
-
-//             top.sectionLength =
-//                 originalDistance / (top.stations + 1);
-
-//             // Insert updated segment back into heap
-//             pq.push(top);
+//         let diff = 1e-6
+//         while (high - low > diff) {
+//             let mid = (low + high) / 2
+//             let cnt = this.noGasStations(mid, arr)
+//             if (cnt > k) {
+//                 low = mid
+//             }
+//             else {
+//                 high = mid
+//             }
 //         }
-
-//         // Maximum section length after all placements
-//         return pq.peek().sectionLength;
+//         return high
 //     }
 // }
 
@@ -927,41 +965,35 @@ class MaxHeap {
 
 
 class Solution {
-    noGasStations(dist, arr) {
-        let cnt = 0
-        for (let i = 1; i < arr.length; i++) {
-            let noBtw = (arr[i] - arr[i - 1]) / dist
-            if (noBtw === noBtw * dist) {
-                noBtw--
+    largestSubarraySumMinimized(a, k) {
+        let low = Math.max(...a)
+        let high = a.reduce((init, acc) => acc + init, 0)
+        while (low <= high) {
+            let mid = Math.floor((low + high) / 2)
+            let split = 1
+            let sum = 0
+            for (let i = 0; i < a.length; i++) {
+                if (a[i] + sum > mid) {
+                    split++
+                    sum = a[i]
+                }
+                else {
+                    sum += a[i]
+                }
             }
-            cnt += Math.floor(noBtw)
-        }
-        return cnt
-    }
-    minimiseMaxDistance(arr, k) {
-        let low = 0
-        let high = 0
-        let n = arr.length
-        for (let i = 0; i < n - 1; i++) {
-            high = Math.max(high, arr[i + 1] - arr[i])
-        }
-        let diff = 1e-6
-        while (high - low > diff) {
-            let mid = (low + high) / 2
-            let cnt = this.noGasStations(mid, arr)
-            if (cnt > k) {
-                low = mid
+            if (split > k) {
+                low = mid + 1
             }
             else {
-                high = mid
+                high = mid - 1
             }
         }
-        return high
+        return low
     }
 }
 
 const sol = new Solution()
-console.log(sol.minimiseMaxDistance([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 10))
+console.log(sol.largestSubarraySumMinimized([1, 2, 3, 4, 5], 3))
 
 
 
