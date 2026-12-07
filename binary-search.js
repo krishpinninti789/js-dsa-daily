@@ -743,46 +743,78 @@
 // console.log(sol.median([2, 4, 6], [1, 3, 5]))
 
 
-class Solution {
-    kthElement(nums1, nums2, k) {
-        // Always binary search on the smaller array
-        if (nums1.length > nums2.length) {
-            return this.kthElement(nums2, nums1, k);
-        }
-        let n1 = nums1.length
-        let n2 = nums2.length
-        let n = n1 + n2
-        let low = Math.max(0, k - n2)
-        let left = k
-        let high = Math.min(k, n1)
-        while (low <= high) {
-            let mid1 = Math.floor((low + high) / 2)
-            let mid2 = left - mid1
-            let l1 = -Infinity
-            let l2 = -Infinity
-            let r1 = Infinity
-            let r2 = Infinity
-            if (mid1 < n1) r1 = nums1[mid1]
-            if (mid2 < n2) r2 = nums2[mid2]
-            if (mid1 - 1 >= 0) l1 = nums1[mid1 - 1]
-            if (mid2 - 1 >= 0) l2 = nums2[mid2 - 1]
-            if (l1 <= r2 && l2 <= r1) {
-                return Math.max(l1, l2)
-            }
-            else if (l1 > r2) {
-                high = mid1 - 1
-            }
-            else {
-                low = mid1 + 1
-            }
-        }
-        return 0
+// class Solution {
+//     kthElement(nums1, nums2, k) {
+//         // Always binary search on the smaller array
+//         if (nums1.length > nums2.length) {
+//             return this.kthElement(nums2, nums1, k);
+//         }
+//         let n1 = nums1.length
+//         let n2 = nums2.length
+//         let n = n1 + n2
+//         let low = Math.max(0, k - n2)
+//         let left = k
+//         let high = Math.min(k, n1)
+//         while (low <= high) {
+//             let mid1 = Math.floor((low + high) / 2)
+//             let mid2 = left - mid1
+//             let l1 = -Infinity
+//             let l2 = -Infinity
+//             let r1 = Infinity
+//             let r2 = Infinity
+//             if (mid1 < n1) r1 = nums1[mid1]
+//             if (mid2 < n2) r2 = nums2[mid2]
+//             if (mid1 - 1 >= 0) l1 = nums1[mid1 - 1]
+//             if (mid2 - 1 >= 0) l2 = nums2[mid2 - 1]
+//             if (l1 <= r2 && l2 <= r1) {
+//                 return Math.max(l1, l2)
+//             }
+//             else if (l1 > r2) {
+//                 high = mid1 - 1
+//             }
+//             else {
+//                 low = mid1 + 1
+//             }
+//         }
+//         return 0
 
+//     }
+// }
+
+// const sol = new Solution()
+// console.log(sol.kthElement([2, 3, 6, 7, 9], [1, 4, 8, 10], 5))
+
+
+class Solution {
+    minimiseMaxDistance(arr, k) {
+        let n = arr.length
+        let howMany = new Array(arr.length - 1).fill(0)
+        for (let gs = 1; gs <= k; gs++) {
+            let maxi = -1
+            let maxIndex = -1
+            for (let i = 0; i < n - 1; i++) {
+                let diff = arr[i + 1] - arr[i]
+                let sectionLength = diff / (howMany[i] + 1)
+                if (sectionLength > maxi) {
+                    maxi = sectionLength
+                    maxIndex = i
+                }
+            }
+            howMany[maxIndex]++
+        }
+        let maxAns = -1
+        for (let j = 0; j < n - 1; j++) {
+            let diff = (arr[j + 1] - arr[j]) / (howMany[j] + 1)
+            if (diff > maxAns) {
+                maxAns = diff
+            }
+        }
+        return maxAns
     }
 }
 
 const sol = new Solution()
-console.log(sol.kthElement([2, 3, 6, 7, 9], [1, 4, 8, 10], 5))
+console.log(sol.minimiseMaxDistance([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 10))
 
 
 
