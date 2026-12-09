@@ -60,26 +60,65 @@
 // console.log(sol.searchMatrix([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]], 8))
 
 
+// class Solution {
+//     searchMatrix(matrix, target) {
+//         let row = 0
+//         let n = matrix.length
+//         let m = matrix[0].length
+//         let col = m - 1
+//         while (row < n && col >= 0) {
+//             if (matrix[row][col] === target) {
+//                 return true
+//             }
+//             else if (matrix[row][col] > target) {
+//                 col--
+//             }
+//             else {
+//                 row++
+//             }
+//         }
+//         return false
+//     }
+// }
+
+// const sol = new Solution()
+// console.log(sol.searchMatrix([[1, 4, 7, 11, 15], [2, 5, 8, 12, 19], [3, 6, 9, 16, 22], [10, 13, 14, 17, 24], [18, 21, 23, 26, 30]], 13))
+
+
 class Solution {
-    searchMatrix(matrix, target) {
-        let row = 0
-        let n = matrix.length
-        let m = matrix[0].length
-        let col = m - 1
-        while (row < n && col >= 0) {
-            if (matrix[row][col] === target) {
-                return true
-            }
-            else if (matrix[row][col] > target) {
-                col--
-            }
-            else {
-                row++
+    maxElement(mat, n, mid) {
+        let maxValue = -1
+        let idx = -1
+        for (let i = 0; i < n; i++) {
+            if (mat[i][mid] > maxValue) {
+                maxValue = mat[i][mid]
+                idx = i
             }
         }
-        return false
+        return idx
+    }
+    findPeakGrid(mat) {
+        let low = 0
+        let high = mat[0].length
+        let m = mat[0].length
+        let n = mat.length
+        while (low <= high) {
+            let mid = Math.floor((low + high) / 2)
+            let row = this.maxElement(mat, n, mid)
+            let left = mid - 1 >= 0 ? mat[row][mid - 1] : -1
+            let right = mid + 1 < m ? mat[row][mid + 1] : -1
+            if (mat[row][mid] > left && mat[row][mid] > right) {
+                return [row, mid]
+            }
+            else if (mat[row][mid] > left) {
+                low = mid + 1
+            }
+            else {
+                high = mid - 1
+            }
+        }
     }
 }
 
 const sol = new Solution()
-console.log(sol.searchMatrix([[1, 4, 7, 11, 15], [2, 5, 8, 12, 19], [3, 6, 9, 16, 22], [10, 13, 14, 17, 24], [18, 21, 23, 26, 30]], 13))
+console.log(sol.findPeakGrid([[10, 20, 15], [21, 30, 14], [7, 16, 32]]))
