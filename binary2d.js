@@ -85,40 +85,105 @@
 // console.log(sol.searchMatrix([[1, 4, 7, 11, 15], [2, 5, 8, 12, 19], [3, 6, 9, 16, 22], [10, 13, 14, 17, 24], [18, 21, 23, 26, 30]], 13))
 
 
+// class Solution {
+//     maxElement(mat, n, mid) {
+//         let maxValue = -1
+//         let idx = -1
+//         for (let i = 0; i < n; i++) {
+//             if (mat[i][mid] > maxValue) {
+//                 maxValue = mat[i][mid]
+//                 idx = i
+//             }
+//         }
+//         return idx
+//     }
+//     findPeakGrid(mat) {
+//         let low = 0
+//         let high = mat[0].length
+//         let m = mat[0].length
+//         let n = mat.length
+//         while (low <= high) {
+//             let mid = Math.floor((low + high) / 2)
+//             let row = this.maxElement(mat, n, mid)
+//             let left = mid - 1 >= 0 ? mat[row][mid - 1] : -1
+//             let right = mid + 1 < m ? mat[row][mid + 1] : -1
+//             if (mat[row][mid] > left && mat[row][mid] > right) {
+//                 return [row, mid]
+//             }
+//             else if (mat[row][mid] > left) {
+//                 low = mid + 1
+//             }
+//             else {
+//                 high = mid - 1
+//             }
+//         }
+//     }
+// }
+
+// const sol = new Solution()
+// console.log(sol.findPeakGrid([[10, 20, 15], [21, 30, 14], [7, 16, 32]]))
+
 class Solution {
-    maxElement(mat, n, mid) {
-        let maxValue = -1
-        let idx = -1
+    upperBound(nums, x) {
+        return this.recursive(nums, x, 0, nums.length - 1, nums.length)
+    }
+    recursive(nums, x, low, high, ans) {
+        if (low > high) return ans
+        let mid = Math.floor((low + high) / 2)
+        if (nums[mid] > x) {
+            ans = mid
+            return this.recursive(nums, x, low, mid - 1, ans);
+        }
+        else {
+            return this.recursive(nums, x, mid + 1, high, ans);
+        }
+    }
+    getLow(matrix, n) {
+        let low = Infinity
         for (let i = 0; i < n; i++) {
-            if (mat[i][mid] > maxValue) {
-                maxValue = mat[i][mid]
-                idx = i
+            if (matrix[i][0] <= low) {
+                low = matrix[i][0]
             }
         }
-        return idx
+        return low
     }
-    findPeakGrid(mat) {
-        let low = 0
-        let high = mat[0].length
-        let m = mat[0].length
-        let n = mat.length
+    getHigh(matrix, n) {
+        let high = -Infinity
+        for (let i = 0; i < n; i++) {
+            if (matrix[i][n - 1] >= high) {
+                high = matrix[i][n - 1]
+            }
+        }
+        return high
+
+    }
+    findMedian(matrix) {
+        let n = matrix.length
+        let m = matrix[0].length
+        let required = Math.floor((n * m) / 2)
+        let low = this.getLow(matrix, n)
+        let high = this.getHigh(matrix, n)
         while (low <= high) {
             let mid = Math.floor((low + high) / 2)
-            let row = this.maxElement(mat, n, mid)
-            let left = mid - 1 >= 0 ? mat[row][mid - 1] : -1
-            let right = mid + 1 < m ? mat[row][mid + 1] : -1
-            if (mat[row][mid] > left && mat[row][mid] > right) {
-                return [row, mid]
-            }
-            else if (mat[row][mid] > left) {
+            let blackboxCount = this.blackbox(matrix, mid)
+            if (blackboxCount <= required) {
                 low = mid + 1
             }
             else {
                 high = mid - 1
             }
         }
+        return low
+
+    }
+    blackbox(matrix, mid) {
+        let count = 0
+        for (let i = 0; i < matrix.length; i++) {
+            count += this.upperBound(matrix[i], mid)
+        }
+        return count
     }
 }
 
 const sol = new Solution()
-console.log(sol.findPeakGrid([[10, 20, 15], [21, 30, 14], [7, 16, 32]]))
+console.log(sol.findMedian([[1, 4, 9], [2, 5, 6], [3, 7, 8]]))
