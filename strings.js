@@ -25,25 +25,51 @@
 // const sol = new Solution()
 // console.log(sol.removeOuterParentheses("()(()())(())"))
 
+// class Solution {
+//     maxDepth(s) {
+//         // Your code goes here
+//         let cd = 0
+//         let md = 0
+//         for (let ch of s) {
+//             if (ch === "(") {
+//                 cd++
+//                 if (cd > md) {
+//                     md = cd
+//                 }
+//             }
+//             else if (ch === ")") {
+//                 cd--
+//             }
+//         }
+//         return md
+//     }
+// }
+
+// const sol = new Solution()
+// console.log(sol.maxDepth("(1+(2*3)+((8)/4))+1"))
+
+
 class Solution {
-    maxDepth(s) {
+    romanToInt(s) {
         // Your code goes here
-        let cd = 0
-        let md = 0
-        for (let ch of s) {
-            if (ch === "(") {
-                cd++
-                if (cd > md) {
-                    md = cd
-                }
+        const map = new Map(Object.entries({
+            I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000
+        }));
+        let result = 0
+        for (let i = 0; i < s.length; i++) {
+            const value1 = map.get(s[i])
+            const value2 = map.get(s[i + 1])
+            if (value1 < value2) {
+                result -= value1
             }
-            else if (ch === ")") {
-                cd--
+            else {
+                result += value1
             }
         }
-        return md
+
+        return result
     }
 }
 
 const sol = new Solution()
-console.log(sol.maxDepth("(1+(2*3)+((8)/4))+1"))
+console.log(sol.romanToInt("CCCI"))
