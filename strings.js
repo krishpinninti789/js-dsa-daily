@@ -77,19 +77,18 @@
 class Solution {
     countSubstrings(s) {
         let count = 0
-        let strings = []
         let n = s.length
         for (let i = 0; i < n; i++) {
+            let oddCount = 0
             let freq = new Array(10).fill(0)
             for (let j = i; j < n; j++) {
                 let index = s.charCodeAt(j) - 97;
-                freq[index]++
-                let oddCount = 0
-                for (let k = 0; k < 10; k++) {
-                    if (freq[k] % 2 !== 0) {
-                        oddCount++
-                    }
+                if (freq[index] % 2 === 1) {
+                    oddCount--;
+                } else {
+                    oddCount++;
                 }
+                freq[index]++;
                 if (oddCount <= 1) {
                     count++
                 }
