@@ -74,30 +74,65 @@
 // const sol = new Solution()
 // console.log(sol.romanToInt("CCCI"))
 
+// class Solution {
+//     countSubstrings(s) {
+//         let count = 0
+//         let n = s.length
+//         for (let i = 0; i < n; i++) {
+//             let oddCount = 0
+//             let freq = new Array(10).fill(0)
+//             for (let j = i; j < n; j++) {
+//                 let index = s.charCodeAt(j) - 97;
+//                 if (freq[index] % 2 === 1) {
+//                     oddCount--;
+//                 } else {
+//                     oddCount++;
+//                 }
+//                 freq[index]++;
+//                 if (oddCount <= 1) {
+//                     count++
+//                 }
+//             }
+//         }
+
+//         return count;
+//     }
+// }
+
+
+
 class Solution {
     countSubstrings(s) {
-        let count = 0
-        let n = s.length
-        for (let i = 0; i < n; i++) {
-            let oddCount = 0
-            let freq = new Array(10).fill(0)
-            for (let j = i; j < n; j++) {
-                let index = s.charCodeAt(j) - 97;
-                if (freq[index] % 2 === 1) {
-                    oddCount--;
-                } else {
-                    oddCount++;
-                }
-                freq[index]++;
-                if (oddCount <= 1) {
-                    count++
-                }
+        let count = 0;
+        let mask = 0;
+        let map = new Map();
+
+        // Empty prefix
+        map.set(0, 1);
+
+        for (let i = 0; i < s.length; i++) {
+            let index = s.charCodeAt(i) - 97;
+
+            // Toggle the current character's parity
+            mask ^= (1 << index);
+
+            // Case 1: Zero odd-frequency characters
+            count += map.get(mask) || 0;
+
+            // Case 2: Exactly one odd-frequency character
+            for (let k = 0; k < 10; k++) {
+                let target = mask ^ (1 << k);
+                count += map.get(target) || 0;
             }
+
+            // Store current prefix mask
+            map.set(mask, (map.get(mask) || 0) + 1);
         }
 
         return count;
     }
 }
+
 
 const sol = new Solution()
 console.log(sol.countSubstrings("aba"))
