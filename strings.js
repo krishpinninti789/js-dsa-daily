@@ -101,38 +101,64 @@
 
 
 
+// class Solution {
+//     countSubstrings(s) {
+//         let count = 0;
+//         let mask = 0;
+//         let map = new Map();
+
+//         // Empty prefix
+//         map.set(0, 1);
+
+//         for (let i = 0; i < s.length; i++) {
+//             let index = s.charCodeAt(i) - 97;
+
+//             // Toggle the current character's parity
+//             mask ^= (1 << index);
+
+//             // Case 1: Zero odd-frequency characters
+//             count += map.get(mask) || 0;
+
+//             // Case 2: Exactly one odd-frequency character
+//             for (let k = 0; k < 10; k++) {
+//                 let target = mask ^ (1 << k);
+//                 count += map.get(target) || 0;
+//             }
+
+//             // Store current prefix mask
+//             map.set(mask, (map.get(mask) || 0) + 1);
+//         }
+
+//         return count;
+//     }
+// }
+
+
+// const sol = new Solution()
+// console.log(sol.countSubstrings("aba"))
+
+
 class Solution {
-    countSubstrings(s) {
-        let count = 0;
-        let mask = 0;
-        let map = new Map();
-
-        // Empty prefix
-        map.set(0, 1);
-
+    isPalindrome(s) {
+        return s === s.split("").reverse().join("")
+    }
+    longestPalindrome(s) {
+        // Your code goes here
+        let maxLengthString = ""
+        let maxLength = 0
         for (let i = 0; i < s.length; i++) {
-            let index = s.charCodeAt(i) - 97;
-
-            // Toggle the current character's parity
-            mask ^= (1 << index);
-
-            // Case 1: Zero odd-frequency characters
-            count += map.get(mask) || 0;
-
-            // Case 2: Exactly one odd-frequency character
-            for (let k = 0; k < 10; k++) {
-                let target = mask ^ (1 << k);
-                count += map.get(target) || 0;
+            for (let j = i; j < s.length; j++) {
+                const str = s.slice(i, j + 1)
+                const isPal = this.isPalindrome(str)
+                if (isPal && str.length > maxLength) {
+                    maxLength = str.length
+                    maxLengthString = str
+                }
             }
-
-            // Store current prefix mask
-            map.set(mask, (map.get(mask) || 0) + 1);
         }
-
-        return count;
+        return maxLengthString
     }
 }
 
-
 const sol = new Solution()
-console.log(sol.countSubstrings("aba"))
+console.log(sol.longestPalindrome("babad"))
