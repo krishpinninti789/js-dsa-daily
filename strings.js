@@ -139,21 +139,32 @@
 
 
 class Solution {
-    isPalindrome(s) {
-        return s === s.split("").reverse().join("")
+    expandAroundCenter(s, left, right) {
+        while (
+            left >= 0 &&
+            right < s.length &&
+            s[left] === s[right]
+        ) {
+            left--;
+            right++;
+        }
+
+        return s.slice(left + 1, right);
     }
     longestPalindrome(s) {
         // Your code goes here
         let maxLengthString = ""
         let maxLength = 0
         for (let i = 0; i < s.length; i++) {
-            for (let j = i; j < s.length; j++) {
-                const str = s.slice(i, j + 1)
-                const isPal = this.isPalindrome(str)
-                if (isPal && str.length > maxLength) {
-                    maxLength = str.length
-                    maxLengthString = str
-                }
+            const odd = this.expandAroundCenter(s, i, i)
+            const even = this.expandAroundCenter(s, i, i + 1)
+            if (odd.length > maxLength) {
+                maxLength = odd.length
+                maxLengthString = odd
+            }
+            if (even.length > maxLength) {
+                maxLength = even.length;
+                maxLengthString = even;
             }
         }
         return maxLengthString
