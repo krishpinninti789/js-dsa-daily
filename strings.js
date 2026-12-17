@@ -175,31 +175,58 @@
 // console.log(sol.longestPalindrome("babad"))
 
 
+// class Solution {
+//     getBeauty(s) {
+//         const map = new Map()
+//         let maxCharFreq = 0
+//         let minCharFreq = Infinity
+//         for (let char of s) {
+//             map.set(char, (map.get(char) || 0) + 1)
+//         }
+//         for (let freq of map.values()) {
+//             maxCharFreq = Math.max(maxCharFreq, freq);
+//             minCharFreq = Math.min(minCharFreq, freq);
+//         }
+//         return maxCharFreq - minCharFreq
+//     }
+//     beautySum(s) {
+//         let n = s.length
+//         let beauty = 0
+//         // Your code goes here
+//         for (let i = 0; i < n; i++) {
+//             for (let j = i; j < n; j++) {
+//                 beauty += this.getBeauty(s.slice(i, j + 1))
+//             }
+//         }
+//         return beauty
+//     }
+// }
+
 class Solution {
-    getBeauty(s) {
-        const map = new Map()
-        let maxCharFreq = 0
-        let minCharFreq = Infinity
-        for (let char of s) {
-            map.set(char, (map.get(char) || 0) + 1)
-        }
-        for (let freq of map.values()) {
-            maxCharFreq = Math.max(maxCharFreq, freq);
-            minCharFreq = Math.min(minCharFreq, freq);
-        }
-        return maxCharFreq - minCharFreq
-    }
     beautySum(s) {
         let n = s.length
         let beauty = 0
         // Your code goes here
         for (let i = 0; i < n; i++) {
+            let freq = new Array(26).fill(0);
             for (let j = i; j < n; j++) {
-                beauty += this.getBeauty(s.slice(i, j + 1))
+                let index = s.charCodeAt(j) - 97
+                freq[index]++
+                let maxFreq = 0;
+                let minFreq = Infinity;
+
+                for (let count of freq) {
+                    if (count > 0) {
+                        maxFreq = Math.max(maxFreq, count);
+                        minFreq = Math.min(minFreq, count);
+                    }
+                }
+                beauty += maxFreq - minFreq
             }
         }
         return beauty
     }
 }
+
 const sol = new Solution()
 console.log(sol.beautySum("xyx"))
