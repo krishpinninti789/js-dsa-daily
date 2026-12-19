@@ -1,27 +1,64 @@
-var myPow = function (x, n) {
+// var myPow = function (x, n) {
 
-    function power(x, nn, ans) {
+//     function power(x, nn, ans) {
 
-        // Base case
-        if (nn === 0) {
-            return ans;
+//         // Base case
+//         if (nn === 0) {
+//             return ans;
+//         }
+
+//         if (nn % 2 === 1) {
+//             return power(x, nn - 1, ans * x);
+//         }
+
+//         return power(x * x, nn / 2, ans);
+//     }
+
+//     let nn = n;
+
+//     if (nn < 0) {
+//         nn = -nn;
+//         return 1 / power(x, nn, 1);
+//     }
+
+//     return power(x, nn, 1);
+// };
+
+// console.log(myPow(2, 10))
+
+
+class Solution {
+    solve(index, brackets, total, result) {
+        let sum = 0
+        if (index === brackets.length) {
+            if (total === 0) {
+                result.push(brackets.join(""))
+            }
+            return
         }
-
-        if (nn % 2 === 1) {
-            return power(x, nn - 1, ans * x);
+        if (total > Math.floor(brackets.length / 2)) {
+            return
         }
-
-        return power(x * x, nn / 2, ans);
+        else if (total < 0) {
+            return
+        }
+        else {
+            brackets[index] = "("
+            sum = total + 1
+            this.solve(index + 1, brackets, sum, result)
+            brackets[index] = ")"
+            sum = total - 1
+            this.solve(index + 1, brackets, sum, result)
+        }
     }
-
-    let nn = n;
-
-    if (nn < 0) {
-        nn = -nn;
-        return 1 / power(x, nn, 1);
+    generateParenthesis(n) {
+        //your code goes here
+        let brackets = new Array(n * 2).fill("")
+        let result = []
+        this.solve(0, brackets, 0, result)
+        return result
     }
+}
 
-    return power(x, nn, 1);
-};
-
-console.log(myPow(2, 10))
+const sol = new Solution()
+console.log(sol.generateParenthesis(3))
