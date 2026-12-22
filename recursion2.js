@@ -63,20 +63,49 @@
 // const sol = new Solution()
 // console.log(sol.generateParenthesis(3))
 
+// class Solution {
+//     rev(stack, i, j) {
+//         while (i < j) {
+//             [stack[i], stack[j]] = [stack[j], stack[i]]
+//             return this.rev(stack, i + 1, j - 1)
+//         }
+//         return stack
+//     }
+//     reverseStack(stack) {
+//         // Your code goes here
+//         let n = stack.length
+//         return this.rev(stack, 0, n - 1)
+//     }
+// }
+
+// const sol = new Solution()
+// console.log(sol.reverseStack([2, 3, 5, 6, 7]))
+
+
+
 class Solution {
-    rev(stack, i, j) {
-        while (i < j) {
-            [stack[i], stack[j]] = [stack[j], stack[i]]
-            return this.rev(stack, i + 1, j - 1)
+    insertAtBottom(stack, element) {
+        if (stack.length === 0) {
+            stack.push(element)
+            return
         }
-        return stack
+        let top = stack.pop()
+        this.insertAtBottom(stack, element)
+        stack.push(top)
+
     }
     reverseStack(stack) {
-        // Your code goes here
-        let n = stack.length
-        return this.rev(stack, 0, n - 1)
+        if (stack.length === 0) {
+            return
+        }
+        let top = stack.pop()
+        this.reverseStack(stack)
+        this.insertAtBottom(stack, top)
+        return stack
     }
 }
 
 const sol = new Solution()
 console.log(sol.reverseStack([2, 3, 5, 6, 7]))
+
+
