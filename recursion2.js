@@ -27,38 +27,56 @@
 // console.log(myPow(2, 10))
 
 
+// class Solution {
+//     solve(index, brackets, total, result) {
+//         let sum = 0
+//         if (index === brackets.length) {
+//             if (total === 0) {
+//                 result.push(brackets.join(""))
+//             }
+//             return
+//         }
+//         if (total > Math.floor(brackets.length / 2)) {
+//             return
+//         }
+//         else if (total < 0) {
+//             return
+//         }
+//         else {
+//             brackets[index] = "("
+//             sum = total + 1
+//             this.solve(index + 1, brackets, sum, result)
+//             brackets[index] = ")"
+//             sum = total - 1
+//             this.solve(index + 1, brackets, sum, result)
+//         }
+//     }
+//     generateParenthesis(n) {
+//         //your code goes here
+//         let brackets = new Array(n * 2).fill("")
+//         let result = []
+//         this.solve(0, brackets, 0, result)
+//         return result
+//     }
+// }
+
+// const sol = new Solution()
+// console.log(sol.generateParenthesis(3))
+
 class Solution {
-    solve(index, brackets, total, result) {
-        let sum = 0
-        if (index === brackets.length) {
-            if (total === 0) {
-                result.push(brackets.join(""))
-            }
-            return
+    rev(stack, i, j) {
+        while (i < j) {
+            [stack[i], stack[j]] = [stack[j], stack[i]]
+            return this.rev(stack, i + 1, j - 1)
         }
-        if (total > Math.floor(brackets.length / 2)) {
-            return
-        }
-        else if (total < 0) {
-            return
-        }
-        else {
-            brackets[index] = "("
-            sum = total + 1
-            this.solve(index + 1, brackets, sum, result)
-            brackets[index] = ")"
-            sum = total - 1
-            this.solve(index + 1, brackets, sum, result)
-        }
+        return stack
     }
-    generateParenthesis(n) {
-        //your code goes here
-        let brackets = new Array(n * 2).fill("")
-        let result = []
-        this.solve(0, brackets, 0, result)
-        return result
+    reverseStack(stack) {
+        // Your code goes here
+        let n = stack.length
+        return this.rev(stack, 0, n - 1)
     }
 }
 
 const sol = new Solution()
-console.log(sol.generateParenthesis(3))
+console.log(sol.reverseStack([2, 3, 5, 6, 7]))
