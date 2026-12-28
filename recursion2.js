@@ -83,29 +83,59 @@
 
 
 
-class Solution {
-    insertAtBottom(stack, element) {
-        if (stack.length === 0) {
-            stack.push(element)
-            return
-        }
-        let top = stack.pop()
-        this.insertAtBottom(stack, element)
-        stack.push(top)
+// class Solution {
+//     insertAtBottom(stack, element) {
+//         if (stack.length === 0) {
+//             stack.push(element)
+//             return
+//         }
+//         let top = stack.pop()
+//         this.insertAtBottom(stack, element)
+//         stack.push(top)
 
+//     }
+//     reverseStack(stack) {
+//         if (stack.length === 0) {
+//             return
+//         }
+//         let top = stack.pop()
+//         this.reverseStack(stack)
+//         this.insertAtBottom(stack, top)
+//         return stack
+//     }
+// }
+
+// const sol = new Solution()
+// console.log(sol.reverseStack([2, 3, 5, 6, 7]))
+
+/**
+ * @param {number[]} candidates
+ * @param {number} target
+ * @return {number[][]}
+ */
+
+var find = function (result, nums, sum, target, ds, i) {
+    if (sum === target) {
+        result.push([...ds])
+        return
     }
-    reverseStack(stack) {
-        if (stack.length === 0) {
-            return
-        }
-        let top = stack.pop()
-        this.reverseStack(stack)
-        this.insertAtBottom(stack, top)
-        return stack
+    if (i === nums.length || sum > target) return
+    ds.push(nums[i])
+    if (sum < target) {
+        find(result, nums, sum + nums[i], target, ds, i)
     }
+    ds.pop()
+    find(result, nums, sum, target, ds, i + 1)
+
 }
 
-const sol = new Solution()
-console.log(sol.reverseStack([2, 3, 5, 6, 7]))
+var combinationSum = function (candidates, target) {
+    let result = []
+    let ds = []
+    find(result, candidates, 0, target, ds, 0)
+    return result
+};
+
+console.log(combinationSum([2, 3, 4, 2], 7))
 
 
