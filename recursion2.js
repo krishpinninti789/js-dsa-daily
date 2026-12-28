@@ -114,28 +114,62 @@
  * @return {number[][]}
  */
 
-var find = function (result, nums, sum, target, ds, i) {
-    if (sum === target) {
-        result.push([...ds])
-        return
-    }
-    if (i === nums.length || sum > target) return
-    ds.push(nums[i])
-    if (sum < target) {
-        find(result, nums, sum + nums[i], target, ds, i)
-    }
-    ds.pop()
-    find(result, nums, sum, target, ds, i + 1)
+// var find = function (result, nums, sum, target, ds, i) {
+//     if (sum === target) {
+//         result.push([...ds])
+//         return
+//     }
+//     if (i === nums.length || sum > target) return
+//     ds.push(nums[i])
+//     if (sum < target) {
+//         find(result, nums, sum + nums[i], target, ds, i)
+//     }
+//     ds.pop()
+//     find(result, nums, sum, target, ds, i + 1)
 
+// }
+
+// var combinationSum = function (candidates, target) {
+//     let result = []
+//     let ds = []
+//     find(result, candidates, 0, target, ds, 0)
+//     return result
+// };
+
+// console.log(combinationSum([2, 3, 4, 2], 7))
+
+class Solution {
+    find(nums, sum, target, i, result, ds) {
+        if (sum === target) {
+            result.push([...ds])
+            return
+        }
+        if (sum > target || i === nums.length) {
+            return
+        }
+        ds.push(nums[i])
+        if (sum < target) {
+            this.find(nums, sum + nums[i], target, i + 1, result, ds)
+        }
+        ds.pop()
+        let next = i + 1;
+
+        while (next < nums.length && nums[next] === nums[i]) {
+            next++;
+        }
+        this.find(nums, sum, target, next, result, ds)
+    }
+    combinationSum2(candidates, target) {
+        //your code goes here
+        candidates.sort((a, b) => a - b);
+        let ds = []
+        let result = []
+        this.find(candidates, 0, target, 0, result, ds)
+        return result
+    }
 }
 
-var combinationSum = function (candidates, target) {
-    let result = []
-    let ds = []
-    find(result, candidates, 0, target, ds, 0)
-    return result
-};
-
-console.log(combinationSum([2, 3, 4, 2], 7))
+const sol = new Solution()
+console.log(sol.combinationSum2([2, 1, 2, 7, 6, 1, 5], target = 8))
 
 
