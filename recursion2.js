@@ -138,38 +138,59 @@
 
 // console.log(combinationSum([2, 3, 4, 2], 7))
 
-class Solution {
-    find(nums, sum, target, i, result, ds) {
-        if (sum === target) {
-            result.push([...ds])
-            return
-        }
-        if (sum > target || i === nums.length) {
-            return
-        }
-        ds.push(nums[i])
-        if (sum < target) {
-            this.find(nums, sum + nums[i], target, i + 1, result, ds)
-        }
-        ds.pop()
-        let next = i + 1;
+// class Solution {
+//     find(nums, sum, target, i, result, ds) {
+//         if (sum === target) {
+//             result.push([...ds])
+//             return
+//         }
+//         if (sum > target || i === nums.length) {
+//             return
+//         }
+//         ds.push(nums[i])
+//         if (sum < target) {
+//             this.find(nums, sum + nums[i], target, i + 1, result, ds)
+//         }
+//         ds.pop()
+//         let next = i + 1;
 
-        while (next < nums.length && nums[next] === nums[i]) {
-            next++;
+//         while (next < nums.length && nums[next] === nums[i]) {
+//             next++;
+//         }
+//         this.find(nums, sum, target, next, result, ds)
+//     }
+//     combinationSum2(candidates, target) {
+//         //your code goes here
+//         candidates.sort((a, b) => a - b);
+//         let ds = []
+//         let result = []
+//         this.find(candidates, 0, target, 0, result, ds)
+//         return result
+//     }
+// }
+
+// const sol = new Solution()
+// console.log(sol.combinationSum2([2, 1, 2, 7, 6, 1, 5], target = 8))
+
+class Solution {
+    find(nums, result, sum, i) {
+        if (i === nums.length) {
+            result.push(sum)
+            return
         }
-        this.find(nums, sum, target, next, result, ds)
+        this.find(nums, result, sum + nums[i], i + 1)
+        this.find(nums, result, sum, i + 1)
+
     }
-    combinationSum2(candidates, target) {
+    subsetSums(nums) {
         //your code goes here
-        candidates.sort((a, b) => a - b);
-        let ds = []
         let result = []
-        this.find(candidates, 0, target, 0, result, ds)
+        this.find(nums, result, 0, 0)
         return result
     }
 }
 
 const sol = new Solution()
-console.log(sol.combinationSum2([2, 1, 2, 7, 6, 1, 5], target = 8))
+console.log(sol.subsetSums([5, 1, 2]))
 
 
